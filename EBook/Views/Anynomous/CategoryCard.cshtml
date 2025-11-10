@@ -1,0 +1,8 @@
+﻿@model List<Category>;
+@foreach(var category in Model){
+            <div class="card col-3"  style="background: linear-gradient(90deg,rgba(2, 0, 36, 1) 0%, rgba(9, 9, 121, 1) 0%, rgba(0, 212, 255, 1) 100%);padding:30px;margin:0 10px;align-items:center;border-radius:20px">
+              <div class="card-body">
+                <h5 class="card-title"> <a href="#" style="color:white;text-decoration:none;font-size:35px">@category.Name</a></h5>
+              </div>
+          </div>
+};

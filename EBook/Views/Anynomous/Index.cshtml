@@ -1,0 +1,68 @@
+﻿
+@model List<Book>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AnynomousLayout.cshtml";
+}
+<div class="p-5 text-center bg-image rounded-3" style="
+    background-image: url('/images/MainImage.jpg');
+    height: 100vh;
+  ">
+  <div class="mask" style="background-color: rgba(0, 0, 0, 0.6);">
+    <div class="d-flex justify-content-center align-items-center h-200" style="height:200px;margin-top:calc(50vh - 200px)">
+      <div class="text-white">
+        <h1 class="mb-3">Welcome To Our EBook</h1>
+        <h4 class="mb-3">More Than 10000 Book</h4>
+        <a data-mdb-ripple-init class="btn btn-outline-light btn-lg" href="#!" role="button">Call to action</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container" style="margin-top:60px">
+    <h2 style="margin-bottom:20px">Featured books </h3>
+    <div class="row ">
+        @foreach(var card in Model)
+        {
+            <div class="card col-3" style="align-items:center">
+              <img src="~/images/@card.ImageURL" class="card-img-top" style="width:auto;height:250px" alt="Fissure in Sandstone"/>
+              <div class="card-body">
+                <h5 class="card-title">@card.Title</h5>
+                <p class="card-text">By @card.Author.Name</p>
+                <a href="#!" class="btn btn-primary" data-mdb-ripple-init>See Details</a>
+              </div>
+            </div>
+        } 
+        <h5 style="text-align:end;margin-top:8px"><a style="text-decoration:none;color:black" asp-action="allbooks">See All</a></h5>
+    </div>
+</div>
+<div class="container" style="margin-top:60px">
+    <h2 style="margin-bottom:20px">Explore By Category  </h3>
+    <div class="row">
+        @foreach(var card in ViewBag.Categories)
+        {
+            <div class="card col-3"  style="background: linear-gradient(90deg,rgba(2, 0, 36, 1) 0%, rgba(9, 9, 121, 1) 0%, rgba(0, 212, 255, 1) 100%);padding:30px;margin:0 10px;align-items:center;border-radius:20px">
+              <div class="card-body">
+                <h5 class="card-title"> <a style="color:white;text-decoration:none;font-size:35px" asp-action="BooksByCategory" asp-route-CategoryID="@card.Id">@card.Name</a></h5>
+              </div>
+          </div>
+        } 
+    </div>
+      <h5 style="text-align:end;margin-top:8px"><a style="text-decoration:none;color:black" asp-action="allcategory" >See All</a></h5>
+</div>
+
+<div class="container" style="margin-top:60px">
+    <h2 style="margin-bottom:20px">Explore By Author </h3>
+    <div class="row">
+        @foreach(var card in ViewBag.Authors)
+        {
+            <div class="card col-3" style="align-items:center;gap:20px">
+              <img src="~/images/@card.ImageURL" class="card-img-top" style="width:auto;height:200px;border-radius:8px;margin:5px" alt="Fissure in Sandstone"/>
+              <div class="card-body">
+                <h5 class="card-title">@card.Name</h5>
+                <a href="#!" class="btn btn-primary" data-mdb-ripple-init>Books</a>
+              </div>
+            </div>
+        } 
+    </div>
+    <h5 style="text-align:end;margin-top:8px"><a style="text-decoration:none;color:black" asp-action="allauthors">See All</a></h5>
+</div>

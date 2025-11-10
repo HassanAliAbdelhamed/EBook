@@ -1,0 +1,36 @@
+﻿@model List<Author>
+@{
+    ViewData["Title"] = "All Authors";
+    Layout = "_AnynomousLayout";
+}
+
+
+        
+
+<div style= "display:flex;justify-content:space-between;align-items:center;margin-bottom:15px" class="container">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:20px">
+            <h1>All Category </h1>
+        </div>
+        <div>
+            <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" placeholder="Search" itemid="Search" id="Search" aria-label="Search"/>
+            </form>
+        </div>
+</div>
+    <div class="container">
+        <div class="row" id="row">
+                 <partial name="AuthorCard" />
+        </div>
+    </div>
+ <script>
+    let Search = document.getElementById("Search");
+    Search.addEventListener("input", function(){
+        let searchValue = Search.value;
+        let row = document.getElementById("row");
+        fetch(`/anynomous/SearchByAuthor?searchValue=${searchValue}`)
+        .then(response => response.text())
+        .then(data => {
+            row.innerHTML = data;
+        });
+    });
+</script> 

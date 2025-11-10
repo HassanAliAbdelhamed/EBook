@@ -1,0 +1,11 @@
+﻿@model List<Book>;
+@foreach(var book in Model){
+        <div class="card col-3" style="align-items:center">
+          <img src="~/images/@book.ImageURL" class="card-img-top" style="width:auto;height:250px" alt="Fissure in Sandstone"/>
+          <div class="card-body">
+            <h5 class="card-title">@book.Title</h5>
+            <p class="card-text">By @book.Author.Name</p>
+            <a href="#!" class="btn btn-primary" data-mdb-ripple-init>See Details</a>
+          </div>
+        </div>
+};

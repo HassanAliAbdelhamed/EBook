@@ -1,0 +1,29 @@
+﻿@model List<Category>
+@{
+    ViewData["Title"] = "Category";
+}
+
+<div style= "display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
+        <h1>Category Dashboard</h1>
+        <button class="btn btn-success">Add</button>
+</div>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Category Name</th>
+            <th>Delete</th>
+            <th>Edit</th>
+        </tr>
+    </thead>
+    @foreach(var category in Model)
+    {
+        <tr>
+            <td>@category.Name</td>
+            <td><button class="btn btn-warning">Edit</button></td>
+            <td><button class="btn btn-danger">Delete</button></td>
+        </tr>
+    }
+    <tbody>
+    </tbody>
+</table>
+

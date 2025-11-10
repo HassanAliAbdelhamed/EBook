@@ -1,0 +1,48 @@
+﻿@model List<Book>
+@{
+    ViewData["Title"] = "Index";
+}
+
+
+        
+
+<div style= "display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:20px">
+            <h1>Books Dashboard</h1>
+            <a class="btn btn-success" asp-controller="book" asp-action="add">Add</a>
+        </div>
+        <div>
+            <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" placeholder="Search" itemid="Search" id="Search" aria-label="Search"/>
+            <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+        </div>
+</div>
+<table class="table table-hover" >
+    <thead>
+        <tr>
+            <th>Book Title</th>
+            <th>Book ISBN</th>
+            <th>Publish Year</th>
+            <th>Author</th>
+            <th>Category</th>
+            <th>Delete</th>
+            <th>Edit</th>
+        </tr>
+    </thead>
+    <tbody itemid="table" id = "table" >
+         <partial name="tableData" />
+    </tbody>
+</table>
+ <script>
+    let Search = document.getElementById("Search");
+    Search.addEventListener("input", function(){
+        let searchValue = Search.value;
+        let table = document.getElementById("table");
+        fetch(`/book/search?searchValue=${searchValue}`)
+        .then(response => response.text())
+        .then(data => {
+            table.innerHTML = data;
+        });
+    });
+</script> 

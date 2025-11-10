@@ -1,0 +1,47 @@
+﻿@model Book
+@{
+    ViewData["Title"] = "Add";
+    SelectList AuthorsList = new SelectList(ViewBag.Authors,"Id","Name");
+    SelectList CategoriesList = new SelectList(ViewBag.Categories,"Id","Name");
+
+}
+
+<h1>Edit</h1>
+<form method="post" asp-action="SaveAdd" asp-controller="book" enctype="multipart/form-data">
+  <div class="form-group">
+    <label for="bookTitle">Book Title</label>
+    <input type="text" class="form-control" asp-for="@Model.Title">
+    <span asp-validation-for="@Model.Title" class="text-danger" style="font-size:14px" ></span>
+  </div>
+  <div class="form-group">
+    <label for="bookISBN">Book ISBN</label>
+    <input type="text" class="form-control" asp-for="@Model.ISBN">
+    <span asp-validation-for="@Model.ISBN" style="font-size:14px" class="text-danger"></span>
+  </div>
+  <div class="form-group">
+    <label for="image">Image</label>
+    <input type="file" name="imageFile" accept="image/*" class="form-control" />
+    <span asp-validation-for="@Model.ImageURL" style="font-size:14px" class="text-danger"></span>
+  </div>
+  <div class="form-group">
+    <label for="publishYear">Publish Year</label>
+    <input type="date" class="form-control" id="publishYear" placeholder="Publish Year" name="PublishYear" value="@Model?.PublishYear">
+  </div>
+  <div class="form-group">
+    <label for="Category">Category</label>
+    <select class="form-control" name="CategoryID" asp-items="CategoriesList"></select>
+   </div>
+
+  <div class="form-group" style="margin-bottom:20px;">
+    <label for="author">Author</label>
+    <select class="form-control" name="AuthorID" asp-items="AuthorsList"></select>
+   </div>
+
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+

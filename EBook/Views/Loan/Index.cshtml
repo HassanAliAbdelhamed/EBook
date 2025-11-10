@@ -1,0 +1,35 @@
+﻿@model List<Loan>
+@{
+    ViewData["Title"] = "Loan";
+}
+
+<div style= "display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
+        <h1>Loan Dashboard</h1>
+        <button class="btn btn-success">Add</button>
+</div>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Loan Name</th>
+            <th>Book Title</th>
+            <th>Loan Date</th>
+            <th>Return Date</th>
+            <th>Delete</th>
+            <th>Edit</th>
+        </tr>
+    </thead>
+    @foreach(var category in Model)
+    {
+        <tr>
+            <td>@category.BorrowName</td>
+            <td>@category.Book.Title</td>
+            <td>@category.LoanDate</td>
+            <td>@category.ReturnDate</td>
+            <td><button class="btn btn-warning">Edit</button></td>
+            <td><button class="btn btn-danger">Delete</button></td>
+        </tr>
+    }
+    <tbody>
+    </tbody>
+</table>
+

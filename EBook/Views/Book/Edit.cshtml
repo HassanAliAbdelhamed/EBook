@@ -1,0 +1,39 @@
+﻿@model BookDTO
+@{
+    ViewData["Title"] = "Edit";
+    SelectList CategoriesList = new SelectList(Model.Categories,"Id","Name");
+    SelectList AuthorsList = new SelectList(Model.Authors,"Id","Name");
+}
+
+<h1>Edit</h1>
+<form method="post" asp-action="SaveEdit" asp-controller="book"  enctype="multipart/form-data"  >
+   <input type="text" name="Id" value="@Model.Id" style="visibility:hidden;"></input>
+  <div class="form-group">
+    <label for="bookTitle">Book Title</label>
+    <input type="text" class="form-control" id="bookTitle"  placeholder="Book Title" name="Title" value="@Model.Title">
+  </div>
+  <div class="form-group">
+    <label for="bookISBN">Book ISBN</label>
+    <input type="text" class="form-control" id="bookISBN"  placeholder="Book ISBN" name="ISBN" value="@Model.ISBN">
+  </div>
+  <div class="form-group">
+    <label for="publishYear">Publish Year</label>
+    <input type="text" class="form-control" id="publishYear" placeholder="Publish Year" name="PublishYear" value="@Model.PublishYear">
+  </div>
+  <div class="form-group">
+    <label for="image">Image</label>
+    <input type="file" name="imageFile" accept="image/*" class="form-control" />
+    <span asp-validation-for="@Model.ImageURL" style="font-size:14px" class="text-danger"></span>
+  </div>
+  <div class="form-group">
+    <label for="Category">Category</label>
+    <select class="form-control" name="CategoryID" asp-items="CategoriesList"></select>
+   </div>
+
+  <div class="form-group" style="margin-bottom:20px;">
+    <label for="author">Author</label>
+    <select class="form-control" name="AuthorID" asp-items="AuthorsList"></select>
+   </div>
+
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
